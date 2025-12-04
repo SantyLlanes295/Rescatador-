@@ -1,0 +1,29 @@
+import jugador.*
+import amigo1.*
+import barra.*
+import wollok.game.*
+import contador.*
+import juego.*
+
+program rescatista{
+game.width(20)
+game.height(20)
+game.cellSize(40)
+game.title("Rescatista")
+game.boardGround("fondo.jpg")
+
+juego.iniciar()
+juego.finalizar()
+
+game.whenCollideDo(amigo1, { choque =>
+        game.removeVisual(amigo1)
+        jugador.rescatar(amigo1)
+        barra.ganarVida(3)
+        amigo1.serRescatado()
+        amigo1.respawn()
+        game.addVisual(amigo1)
+        game.say(jugador,jugador.howareYou())
+    
+})
+    game.start()
+}
